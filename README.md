@@ -49,8 +49,6 @@ material has actually been lived through once, not before.
 | 6 | NGS Pipelines (DNA/RNA-seq) | 21–24 | Dec 14, 2026 – Jan 09, 2027 | End-to-end sequencing analysis |
 | 7 | Machine Learning + Capstone | 25–28 | Jan 11 – Feb 06, 2027 | Research-ready bioinformatician |
 
-Full week-by-week breakdown: [ROADMAP.md](ROADMAP.md) (auto-generated from
-the tracker — see [Regenerating notes](#regenerating-notes-if-the-plan-changes)).
 
 ## Repo layout
 
