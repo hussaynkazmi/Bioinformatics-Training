@@ -1,15 +1,15 @@
 # Week 1 — Linux Internals
 
-- **Dates:** Jul 27 – Aug 01, 2026
+- **Dates:** Dec 24 – Dec 29, 2026
 - **Month:** Month 1 — Linux, Bash, Git, Computational Foundations   (Become computationally independent)
 
 ## This week's days
-- [ ] Day 1: Linux filesystem hierarchy (/bin, /etc, /usr, /var) — `notes/daily/week-01/2026-07-27_day*.md`
-- [ ] Day 2: File permissions, ownership, chmod/chown/umask — `notes/daily/week-01/2026-07-28_day*.md`
-- [ ] Day 3: Processes, jobs, signals (ps, top, kill, nice) — `notes/daily/week-01/2026-07-29_day*.md`
-- [ ] Day 4: Memory, CPU, disk usage (free, df, du, htop) — `notes/daily/week-01/2026-07-30_day*.md`
-- [ ] Day 5: Networking basics (ip, netstat, ssh, scp) — `notes/daily/week-01/2026-07-31_day*.md`
-- [ ] Day 6: System monitoring + mini audit script — `notes/daily/week-01/2026-08-01_day*.md`
+- [ ] Day 1 (Day 1 overall): Linux filesystem hierarchy (/bin, /etc, /usr, /var) — `notes/daily/week-01/2026-12-24_day001_*.md`
+- [ ] Day 2 (Day 2 overall): File permissions, ownership, chmod/chown/umask — `notes/daily/week-01/2026-12-25_day002_*.md`
+- [ ] Day 3 (Day 3 overall): Processes, jobs, signals (ps, top, kill, nice) — `notes/daily/week-01/2026-12-26_day003_*.md`
+- [ ] Day 4 (Day 4 overall): Memory, CPU, disk usage (free, df, du, htop) — `notes/daily/week-01/2026-12-27_day004_*.md`
+- [ ] Day 5 (Day 5 overall): Networking basics (ip, netstat, ssh, scp) — `notes/daily/week-01/2026-12-28_day005_*.md`
+- [ ] Day 6 (Day 6 overall): System monitoring + mini audit script — `notes/daily/week-01/2026-12-29_day006_*.md`
 
 ## Skills / tools I can now use confidently
 

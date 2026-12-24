@@ -1,11 +1,11 @@
-# Day 4 · Memory, CPU, disk usage (free, df, du, htop)
+# Day 1 · Linux filesystem hierarchy (/bin, /etc, /usr, /var)
 
-- **Date:** Thursday, July 30, 2026
+- **Date:** Thursday, December 24, 2026
 - **Program month:** Month 1 — Linux, Bash, Git, Computational Foundations   (Become computationally independent)
-- **Program week:** Week 1 Linux Internals (Day 4 of 6)
+- **Program week:** Week 1 Linux Internals (Day 1 of 6)
 
 ## Learning objective
-> By the end of today I can: _Memory, CPU, disk usage (free, df, du, htop)_
+> By the end of today I can: _Linux filesystem hierarchy (/bin, /etc, /usr, /var)_
 
 ## Checklist
 - [ ] 📘 Theory (30–40 min)
@@ -32,13 +32,13 @@ _Where would I actually use this on real sequencing/omics data?_
 - [ ] Can I explain this out loud, without notes?
 - [ ] Could I redo this from scratch tomorrow?
 - One question I'd expect in an interview about this topic, and my answer:
-  - Q: 
-  - A: 
+  - Q:
+  - A:
 
 ## 📄 Paper or doc — source + 2–3 line takeaway
 
 
 ## Commit message
-> Day 4: 
+> Day 1:
 
 ## Blockers / questions to revisit
