@@ -4,7 +4,7 @@
 - **Month:** Month 1 — Linux, Bash, Git, Computational Foundations   (Become computationally independent)
 
 ## This week's days
-- [ ] Day 1 (Day 1 overall): Linux filesystem hierarchy (/bin, /etc, /usr, /var) — `notes/daily/week-01/2026-12-24_day001_*.md`
+- [x] Day 1 (Day 1 overall): Linux filesystem hierarchy (/bin, /etc, /usr, /var) — `notes/daily/week-01/2026-12-24_day001_*.md`
 - [ ] Day 2 (Day 2 overall): File permissions, ownership, chmod/chown/umask — `notes/daily/week-01/2026-12-25_day002_*.md`
 - [ ] Day 3 (Day 3 overall): Processes, jobs, signals (ps, top, kill, nice) — `notes/daily/week-01/2026-12-26_day003_*.md`
 - [ ] Day 4 (Day 4 overall): Memory, CPU, disk usage (free, df, du, htop) — `notes/daily/week-01/2026-12-27_day004_*.md`

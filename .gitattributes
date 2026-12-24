@@ -1,0 +1,38 @@
+# I work on Windows but run everything in WSL/Linux, so line endings matter.
+# A shell script checked out with CRLF fails with "bad interpreter: ...^M",
+# which is a confusing way to lose an hour. Force LF on anything executable.
+
+*.sh        text eol=lf
+*.bash      text eol=lf
+*.py        text eol=lf
+*.R         text eol=lf
+*.r         text eol=lf
+*.pl        text eol=lf
+Snakefile   text eol=lf
+*.smk       text eol=lf
+*.yaml      text eol=lf
+*.yml       text eol=lf
+
+# Notes and docs are fine either way, but keep the repo consistent.
+*.md        text eol=lf
+
+# Binary — never touch these.
+*.xlsx      binary
+*.png       binary
+*.jpg       binary
+*.pdf       binary
+*.gz        binary
+*.bam       binary
+*.bai       binary
+
+# Bioinformatics text formats: keep LF, they're parsed line-by-line by tools
+# that don't expect a carriage return.
+*.fasta     text eol=lf
+*.fa        text eol=lf
+*.fastq     text eol=lf
+*.fq        text eol=lf
+*.sam       text eol=lf
+*.vcf       text eol=lf
+*.bed       text eol=lf
+*.gtf       text eol=lf
+*.gff       text eol=lf
