@@ -76,7 +76,7 @@ fi
 hr "4. Where software gets installed, and by whom"
 # Keeping these straight is what stops a conda env, an apt package and a
 # hand-compiled binary from shadowing each other.
-printf '   %-22s %-10s %s\n' DIRECTORY ENTRIES "WHO PUTS THINGS THERE"
+printf '   %-26s %-10s %s\n' DIRECTORY ENTRIES "WHO PUTS THINGS THERE"
 for d in /usr/bin /usr/local/bin /opt "$HOME/.local/bin" "$HOME/bin"; do
     if [ -d "$d" ]; then
         n=$(find "$d" -maxdepth 1 -mindepth 1 2>/dev/null | wc -l)
@@ -90,7 +90,7 @@ for d in /usr/bin /usr/local/bin /opt "$HOME/.local/bin" "$HOME/bin"; do
         *.local/bin)     who="me, this user only (pip install --user)" ;;
         *)               who="me, this user only (hand-placed)" ;;
     esac
-    printf '   %-22s %-10s %s\n' "$d" "$n" "$who"
+    printf '   %-26s %-10s %s\n' "$d" "$n" "$who"
 done
 
 # ---------------------------------------------------------------------------

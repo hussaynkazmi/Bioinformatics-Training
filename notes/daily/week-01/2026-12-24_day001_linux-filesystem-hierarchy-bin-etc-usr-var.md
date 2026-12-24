@@ -195,10 +195,44 @@ trusting `df`. Same 1 GB file, two destinations:
 Writing to `/tmp` consumed the full gigabyte of RAM. Writing the same file to
 `/var/tmp` cost 21 MB of page cache. That's the whole argument in four lines.
 
-**My `PATH` inside WSL has 38 entries**, most of them Windows directories
-inherited through interop — `/mnt/c/Windows/system32`, VS Code, npm. It works,
-but it means a bare command name could resolve to a Windows `.exe`, and
-anything under `/mnt/c` crosses the filesystem boundary on every call.
+**`wsl` means two different programs depending on which side I'm standing
+on.** Having just written all of the above, I tried to run my own script with
+`wsl bash scripts/linux/check_scratch.sh` — while already inside Ubuntu — and
+got:
+
+```
+Unknown command: bash
+WSL
+Wsman Shell commandLine, version 0.2.1
+```
+
+That isn't the Windows launcher at all. So I traced it with exactly the method
+from section 3 above:
+
+```bash
+$ type -a wsl
+wsl is /usr/bin/wsl
+wsl is /bin/wsl
+
+$ dpkg -S /usr/bin/wsl
+dpkg-query: no path found matching pattern
+```
+
+`dpkg -S` finding no owning package is the tell: that binary didn't come from
+`apt`, so something put it in `/usr/bin` by hand. Inside Linux I don't need a
+`wsl` prefix at all — I'm already there. The second failure was duller: from
+PowerShell I was sitting in `C:\Users\hussain`, so the relative path had
+nothing to resolve against.
+
+Today's lesson bit me within ten minutes of writing it down, which is the best
+possible way to learn it. One command name, two binaries, and `type -a` plus
+`dpkg -S` is how you find out which one you've actually got.
+
+**My `PATH` inside WSL has ~24 entries**, over half of them Windows
+directories inherited through interop — `/mnt/c/Windows/system32`, VS Code,
+npm, GitHub CLI. It works, but it means a bare command name could resolve to a
+Windows `.exe`, and anything under `/mnt/c` crosses the filesystem boundary on
+every call.
 
 **This repo lives on a 9p mount.** `check_scratch.sh` reported `.` as
 filesystem type `9p` — that's `/mnt/c`, the Windows drive seen from Linux.

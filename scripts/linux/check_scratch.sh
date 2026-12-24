@@ -27,8 +27,17 @@ printf '%-14s %-10s %-8s %-8s %s\n' DIRECTORY FSTYPE SIZE AVAIL VERDICT
 printf '%-14s %-10s %-8s %-8s %s\n' '-------------' '---------' '-------' '-------' '-------'
 
 warned=0
+seen=""
 for d in "${dirs[@]}"; do
     [ -d "$d" ] || { printf '%-14s %s\n' "$d" 'does not exist'; continue; }
+
+    # With TMPDIR unset the default list contains /tmp twice. Collapse entries
+    # that resolve to the same place so each directory is reported once.
+    real=$(readlink -f "$d")
+    case ":$seen:" in
+        *":$real:"*) continue ;;
+    esac
+    seen="$seen:$real"
 
     fstype=$(findmnt -no FSTYPE --target "$d" 2>/dev/null || echo '?')
     size=$(df -h "$d" 2>/dev/null | awk 'NR==2{print $2}')
