@@ -33,6 +33,8 @@ from openpyxl import load_workbook
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TRACKER = REPO_ROOT / "Bioinformatics_Tracker.xlsx"
 TOTAL_DAYS = 168
+# A blank generated template is ~1.2 kB. Above this, a note has real content.
+WRITTEN_UP_BYTES = 2000
 
 CHECKLIST = """## Checklist
 - [ ] \U0001F4D8 Theory (30–40 min)
@@ -229,6 +231,22 @@ _What are you building or reviewing to close out this week?_
     return fpath, True
 
 
+def is_written_up(path: Path) -> bool:
+    """True when a note contains my actual work, not just the blank template.
+
+    Creating a day's note must not make the progress bar claim the day is
+    done - the whole point of the progress block is that it cannot overstate
+    how far along I am. A freshly generated template is ~1.2 kB with no
+    ticked boxes; a written-up note is substantially larger and has the
+    checklist filled in.
+    """
+    if path is None or not path.exists():
+        return False
+    if "- [x]" in path.read_text(encoding="utf-8", errors="replace"):
+        return True
+    return path.stat().st_size > WRITTEN_UP_BYTES
+
+
 def progress_stats(rows, daily_dir):
     """How many days are actually written up, overall and per week."""
     done_per_week = {}
@@ -236,7 +254,7 @@ def progress_stats(rows, daily_dir):
     for idx, row in enumerate(rows, start=1):
         wn = row["week_num"]
         done_per_week.setdefault(wn, 0)
-        if existing_daily(idx, wn, daily_dir):
+        if is_written_up(existing_daily(idx, wn, daily_dir)):
             done_per_week[wn] += 1
             done_total += 1
     return done_total, done_per_week

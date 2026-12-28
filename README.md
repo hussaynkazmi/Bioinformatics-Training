@@ -12,9 +12,9 @@ work rather than a claim about it.
 ## Progress
 
 <!-- progress:start -->
-`░░░░░░░░░░░░░░░░░░░░░░░░` **Day 1 / 168** (0%)
+`░░░░░░░░░░░░░░░░░░░░░░░░` **Day 2 / 168** (1%)
 
-Started 24 Dec 2026 · on track to finish 09 Jun 2027 · 167 days to go
+Started 24 Dec 2026 · on track to finish 09 Jun 2027 · 166 days to go
 <!-- progress:end -->
 
 Week-by-week status is in [ROADMAP.md](ROADMAP.md). This block and that
