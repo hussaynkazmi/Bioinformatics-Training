@@ -11,6 +11,7 @@ process behaviour are genuine rather than emulated.
 | `fhs_tour.sh` | Walks this machine's filesystem hierarchy and prints what's actually there — the `/usr` merge, `PATH` in search order, where each class of software installs, `/var` usage, scratch space, `/proc`. Takes an optional command name to trace. | Day 1 |
 | `check_scratch.sh` | Answers "is my scratch directory RAM-backed, and does it have room?" before a long job. Warns if `TMPDIR` resolves to a tmpfs, which is what makes `samtools sort` die on a machine with free disk. | Day 1 |
 | `check_perms.sh` | Audits a project directory for the permission mistakes that cause real trouble: world-writable files, writable raw data, group-shared directories missing setgid, `.sh` files without `+x`, setuid binaries. | Day 2 |
+| `watch_job.sh` | Watches a long-running job and warns *before* it becomes a problem — RSS climbing toward the limit, `D` state (blocked on I/O), and how it ended, including whether the kernel OOM killer took it. Reports peak RSS and a scheduler request suggestion at peak × 1.5. | Day 3 |
 
 ```bash
 bash scripts/linux/fhs_tour.sh              # tour this machine
@@ -18,7 +19,19 @@ bash scripts/linux/fhs_tour.sh samtools     # ...and trace one command
 bash scripts/linux/check_scratch.sh         # check TMPDIR, /tmp, /var/tmp
 bash scripts/linux/check_perms.sh .         # audit permissions in a directory
 bash scripts/linux/check_perms.sh --quiet ~/project
+
+bash scripts/linux/watch_job.sh --pid 12345                      # watch one process
+bash scripts/linux/watch_job.sh --pattern 'bwa mem' --max-rss 8G # ...by name, with a ceiling
+bash scripts/linux/watch_job.sh --pid 12345 --log run.tsv        # also write a TSV
 ```
+
+**Exit codes are meant to be used.** `watch_job.sh` returns `0` if the job
+finished and was never flagged, `1` if any warning fired, `2` for a usage
+error and `66` if the process doesn't exist — so it works inside a pipeline,
+not just on a terminal. It also **refuses to guess**: if `--pattern` matches
+more than one process it prints them and exits `2` rather than picking one.
+Watching the wrong process is worse than watching none, which is the same
+reason you run `pgrep` before `pkill`.
 
 **A note on where you run these.** `check_perms.sh` refuses to give a verdict
 on a filesystem that cannot represent Unix permissions, and this repo lives on

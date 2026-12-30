@@ -7,13 +7,13 @@ anything I've written under `notes/` is never touched.
 A **week** here is a 6-day block of the program, not a calendar week — I study
 every day with no scheduled rest day, so week boundaries drift across weekdays.
 
-`░░░░░░░░░░░░░░░░░░░░░░░░` **Day 2 / 168** (1%)
+`░░░░░░░░░░░░░░░░░░░░░░░░` **Day 3 / 168** (1%)
 
-Started 24 Dec 2026 · on track to finish 09 Jun 2027 · 166 days to go
+Started 24 Dec 2026 · on track to finish 09 Jun 2027 · 165 days to go
 
 | Week | Dates | Month | Theme | Progress | Notes |
 |---|---|---|---|---|---|
-| 1 | Dec 24–Dec 29, 2026 | Month 1 | Linux Internals | 🟡 2/6 | [week-01.md](notes/weekly/week-01.md) |
+| 1 | Dec 24–Dec 29, 2026 | Month 1 | Linux Internals | 🟡 3/6 | [week-01.md](notes/weekly/week-01.md) |
 | 2 | Dec 30–Jan 04, 2027 | Month 1 | Bash Scripting | ▫ 0/6 | [week-02.md](notes/weekly/week-02.md) |
 | 3 | Jan 05–Jan 10, 2027 | Month 1 | Git & Reproducibility | ▫ 0/6 | [week-03.md](notes/weekly/week-03.md) |
 | 4 | Jan 11–Jan 16, 2027 | Month 1 | Project | ▫ 0/6 | [week-04.md](notes/weekly/week-04.md) |
