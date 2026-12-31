@@ -12,6 +12,7 @@ process behaviour are genuine rather than emulated.
 | `check_scratch.sh` | Answers "is my scratch directory RAM-backed, and does it have room?" before a long job. Warns if `TMPDIR` resolves to a tmpfs, which is what makes `samtools sort` die on a machine with free disk. | Day 1 |
 | `check_perms.sh` | Audits a project directory for the permission mistakes that cause real trouble: world-writable files, writable raw data, group-shared directories missing setgid, `.sh` files without `+x`, setuid binaries. | Day 2 |
 | `watch_job.sh` | Watches a long-running job and warns *before* it becomes a problem — RSS climbing toward the limit, `D` state (blocked on I/O), and how it ended, including whether the kernel OOM killer took it. Reports peak RSS and a scheduler request suggestion at peak × 1.5. | Day 3 |
+| `resource_report.sh` | Pre-flight check before starting a long job: available RAM (not "free"), tmpfs occupancy, swap, load vs core count, space **and inodes** on every mount, deleted-but-open files holding space, whether `TMPDIR` is RAM-backed, and whether the filesystem advertises more space than its backing store has. | Day 4 |
 
 ```bash
 bash scripts/linux/fhs_tour.sh              # tour this machine
@@ -23,7 +24,19 @@ bash scripts/linux/check_perms.sh --quiet ~/project
 bash scripts/linux/watch_job.sh --pid 12345                      # watch one process
 bash scripts/linux/watch_job.sh --pattern 'bwa mem' --max-rss 8G # ...by name, with a ceiling
 bash scripts/linux/watch_job.sh --pid 12345 --log run.tsv        # also write a TSV
+
+bash scripts/linux/resource_report.sh                     # is this machine fit to start?
+bash scripts/linux/resource_report.sh --min-avail 8G /scratch   # gate: FAIL below 8G
+bash scripts/linux/resource_report.sh --quiet .           # warnings only
 ```
+
+**A note on PID namespaces.** `watch_job.sh` checks whether the kernel OOM
+killer took a process, and it matches on the **cgroup**, not the PID. `dmesg`
+is the kernel's log, so it reports PIDs from the initial namespace — inside
+WSL, Docker or Apptainer, that is a different number from the one `/proc` just
+gave you. Measured on Day 4: `/proc` said 472, `dmesg` said 681, same process,
+identical cgroup path. Matching on the PID fails silently exactly where this
+check is most needed.
 
 **Exit codes are meant to be used.** `watch_job.sh` returns `0` if the job
 finished and was never flagged, `1` if any warning fired, `2` for a usage

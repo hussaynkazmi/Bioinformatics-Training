@@ -86,6 +86,10 @@ fi
 
 CMD=$(tr '\0' ' ' < "/proc/$PID/cmdline" 2>/dev/null | sed 's/ *$//')
 [ -n "$CMD" ] || CMD=$(ps -o comm= -p "$PID" 2>/dev/null)
+# Grab the cgroup NOW, while /proc/$PID still exists. It is the only identifier
+# that survives the process and still means the same thing in the kernel log
+# (see the OOM section at the bottom for why the PID does not).
+CGROUP=$(awk -F: 'NR==1{print $3}' "/proc/$PID/cgroup" 2>/dev/null)
 START=$(date +%s)
 WARNED=0
 D_STREAK=0
@@ -142,14 +146,35 @@ say ""
 say "process $PID is gone after ${elapsed}s"
 say "peak RSS: $(awk -v k="$PEAK_RSS" 'BEGIN{printf "%.1f", k/1024}') MB"
 [ "$PEAK_RSS" -gt 0 ] && say "suggested scheduler request: $(awk -v k="$PEAK_RSS" 'BEGIN{printf "%.0f", k/1024*1.5}') MB (peak x1.5)"
+say "note: peak is SAMPLED every ${INTERVAL}s, so a short spike between samples"
+say "      is invisible. For a true maximum use /usr/bin/time -v."
 
 # Was it the OOM killer? That is the difference between "my data is bad" and
 # "I asked for too little memory".
+#
+# Matching on the PID looks obvious and is wrong anywhere the process is in its
+# own PID namespace - WSL, Docker, Singularity/Apptainer, an HPC job container.
+# dmesg comes from the kernel, so it prints the INITIAL namespace's PID, while
+# /proc inside the namespace showed us a different number for the same process.
+# Measured on Day 4: /proc said 472, dmesg said 681, same process. So the PID
+# can never match in here. The cgroup path is identical in both views, so match
+# on that first and keep the PID match as the fallback for the non-namespaced
+# case.
 if command -v dmesg >/dev/null 2>&1; then
-    oom=$(dmesg -T 2>/dev/null | tail -200 | grep -i "killed process $PID\b" | tail -1)
+    klog=$(dmesg -T 2>/dev/null | tail -400)
+    oom=""
+    if [ -n "${CGROUP:-}" ] && printf '%s\n' "$klog" | grep -qF "task_memcg=$CGROUP"; then
+        # the "Killed process" line follows the oom-kill: summary line
+        oom=$(printf '%s\n' "$klog" | grep -A3 -F "task_memcg=$CGROUP" \
+              | grep -i 'killed process' | tail -1)
+        [ -n "$oom" ] || oom=$(printf '%s\n' "$klog" | grep -F "task_memcg=$CGROUP" | tail -1)
+    else
+        oom=$(printf '%s\n' "$klog" | grep -i "killed process $PID\b" | tail -1)
+    fi
     if [ -n "$oom" ]; then
-        warn "the kernel OOM killer took this process:"
+        warn "the kernel OOM killer took this process - it needed more memory than it had:"
         printf '    %s\n' "$oom" >&2
+        [ -n "${CGROUP:-}" ] && printf '    cgroup: %s\n' "$CGROUP" >&2
     fi
 fi
 
