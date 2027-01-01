@@ -8,7 +8,7 @@
 - [x] Day 2 (Day 2 overall): File permissions, ownership, chmod/chown/umask — `notes/daily/week-01/2026-12-25_day002_*.md`
 - [x] Day 3 (Day 3 overall): Processes, jobs, signals (ps, top, kill, nice) — `notes/daily/week-01/2026-12-26_day003_*.md`
 - [x] Day 4 (Day 4 overall): Memory, CPU, disk usage (free, df, du, htop) — `notes/daily/week-01/2026-12-27_day004_*.md`
-- [ ] Day 5 (Day 5 overall): Networking basics (ip, netstat, ssh, scp) — `notes/daily/week-01/2026-12-28_day005_*.md`
+- [x] Day 5 (Day 5 overall): Networking basics (ip, netstat, ssh, scp) — `notes/daily/week-01/2026-12-28_day005_*.md`
 - [ ] Day 6 (Day 6 overall): System monitoring + mini audit script — `notes/daily/week-01/2026-12-29_day006_*.md`
 
 ## Skills / tools I can now use confidently

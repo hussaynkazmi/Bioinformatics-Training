@@ -13,6 +13,7 @@ process behaviour are genuine rather than emulated.
 | `check_perms.sh` | Audits a project directory for the permission mistakes that cause real trouble: world-writable files, writable raw data, group-shared directories missing setgid, `.sh` files without `+x`, setuid binaries. | Day 2 |
 | `watch_job.sh` | Watches a long-running job and warns *before* it becomes a problem — RSS climbing toward the limit, `D` state (blocked on I/O), and how it ended, including whether the kernel OOM killer took it. Reports peak RSS and a scheduler request suggestion at peak × 1.5. | Day 3 |
 | `resource_report.sh` | Pre-flight check before starting a long job: available RAM (not "free"), tmpfs occupancy, swap, load vs core count, space **and inodes** on every mount, deleted-but-open files holding space, whether `TMPDIR` is RAM-backed, and whether the filesystem advertises more space than its backing store has. | Day 4 |
+| `safe_transfer.sh` | Moves sequencing data and then **proves it arrived intact**. Checks destination space and inodes first, states which trailing-slash meaning it's using, skips `-z` on already-compressed data, resumes with `--partial`, and compares checksum manifests afterwards — exit 1 on any mismatch. Dry run unless you pass `--go`. | Day 5 |
 
 ```bash
 bash scripts/linux/fhs_tour.sh              # tour this machine
@@ -28,7 +29,18 @@ bash scripts/linux/watch_job.sh --pid 12345 --log run.tsv        # also write a 
 bash scripts/linux/resource_report.sh                     # is this machine fit to start?
 bash scripts/linux/resource_report.sh --min-avail 8G /scratch   # gate: FAIL below 8G
 bash scripts/linux/resource_report.sh --quiet .           # warnings only
+
+bash scripts/linux/safe_transfer.sh  src/ dst/            # dry run (the default)
+bash scripts/linux/safe_transfer.sh --go src/ dst/        # transfer, then verify
+bash scripts/linux/safe_transfer.sh --go --algo sha256 src/ user@host:/data/
 ```
+
+**Why `safe_transfer.sh` verifies by checksum.** Default `rsync -a` compares
+size and modification time, not content. Measured on Day 5: flip one byte in
+the middle of a 200 MB file while keeping its size and mtime identical, and
+`rsync --dry-run` reports nothing to do. A FASTQ that is the right size with
+the right timestamp and the wrong contents passes silently. That is the
+failure this script exists to prevent, so a mismatch is exit 1.
 
 **A note on PID namespaces.** `watch_job.sh` checks whether the kernel OOM
 killer took a process, and it matches on the **cgroup**, not the PID. `dmesg`
